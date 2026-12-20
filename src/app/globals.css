@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: #F3EFEA;
+  color: #1C1917;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Warm subtle scrollbar for dispatch log */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #EFEAE3;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #C7BFB4;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #A89F92;
+}
+
+/* Dark-sandstone / espresso outdoor LED signboard dot-matrix texture for /board */
+.led-matrix-espresso {
+  background-color: #1B1512;
+  background-image: radial-gradient(rgba(253, 230, 138, 0.055) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* Warm heritage tint for standard OpenStreetMap tiles (zero CartoDB watermark) */
+.leaflet-tile-pane {
+  filter: saturate(0.65) sepia(0.12) brightness(1.02);
+}
+
+/* Leaflet overrides to remove default cool-blue outlines and match daytime warm stone */
+.leaflet-container {
+  background: #E6DDD0;
+  font-family: var(--font-manrope), "Noto Sans Kannada", sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #FAF8F5;
+  color: #1C1917;
+  border: 1.5px solid #C9BFB2;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px -5px rgba(28, 25, 23, 0.14);
+}
+
+.leaflet-popup-tip {
+  background: #FAF8F5;
+  border: 1px solid #C9BFB2;
+}
+
+.leaflet-control-attribution {
+  background: rgba(250, 248, 245, 0.92) !important;
+  color: #57534E !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #7C2D12 !important;
+}
+
+/* Animated Emergency Green Corridor dashed route on Leaflet SVG overlay */
+@keyframes leafletDashFlow {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.emerald-corridor-dash {
+  animation: leafletDashFlow 1.1s linear infinite;
+}
+
+.vayuscan-div-icon {
+  background: transparent;
+  border: none;
+}

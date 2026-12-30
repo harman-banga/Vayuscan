@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useCallback, useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { CommandHeader, DashboardTab } from "@/components/CommandHeader";
 import { CorridorMapWrapper } from "@/components/CorridorMapWrapper";
 import { DispatchLog } from "@/components/DispatchLog";
 import { JambooSavariBackdrop } from "@/components/JambooSavariBackdrop";
+import { useLanguage } from "@/components/LanguageProvider";
 import { LedNoticeBoard } from "@/components/LedNoticeBoard";
 import { MultiCameraPanel } from "@/components/MultiCameraPanel";
 import { ZoneStatusCards } from "@/components/ZoneStatusCards";
@@ -14,6 +17,7 @@ import { DEFAULT_CAMERA_SLOTS, ROUTE_ORDER } from "@/lib/corridor-data";
 import { CameraSlotConfig, FeedKind, ZoneId } from "@/types/corridor";
 
 export default function CommandDashboardPage() {
+  const { t } = useLanguage();
   const {
     state,
     isSynced,
@@ -174,6 +178,20 @@ export default function CommandDashboardPage() {
 
         {/* Tab 4: Street LED Notice Board Inline Preview + New Tab Launch */}
         {activeTab === "board" && <LedNoticeBoard embedded />}
+
+        {/* Footer with bottom-right Future Updates (/future) link */}
+        <footer className="mt-2 flex items-center justify-end border-t border-[#C9BFB2]/80 pt-3 pb-1">
+          <Link
+            href="/future"
+            className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5]/95 px-4 py-2 text-xs font-bold text-[#1C1917] shadow-sm transition hover:border-[#7C2D12] hover:bg-[#E6DDD0]/70 hover:text-[#7C2D12]"
+          >
+            <span>{t.futureUpdatesBtn}</span>
+            <span className="rounded bg-[#B45309] px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wide text-[#FAF8F5]">
+              {t.futureWipBadge}
+            </span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#7C2D12]" />
+          </Link>
+        </footer>
       </div>
     </main>
   );

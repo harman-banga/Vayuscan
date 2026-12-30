@@ -117,6 +117,47 @@ export interface UIStrings {
   boardRestroomsTitle: string;
   boardFirstAidTitle: string;
   boardFirstAidSub: string;
+  // Future Updates & /future Preview Page
+  futureUpdatesBtn: string;
+  futureWipBadge: string;
+  futureBackToDashboard: string;
+  futurePhasePill: string;
+  futureIntroTitle: string;
+  futureIntroDesc: string;
+  futureControlsLabel: string;
+  futureBtnChamarajaSurge: string;
+  futureBtnRailwayRush: string;
+  futureBtnReset: string;
+  futureTelecomBadge: string;
+  futureMapTitle: string;
+  futureMapSubtitle: string;
+  futureLegendSafe: string;
+  futureLegendCaution: string;
+  futureLegendCritical: string;
+  futureLegendTower: string;
+  futureHexIdLabel: string;
+  futureAreaNameLabel: string;
+  futureDevicesLabel: string;
+  futureDevicesUnit: string;
+  futureStatusLabel: string;
+  futurePrimarySourceLabel: string;
+  futurePrimarySourceValue: string;
+  futureSectorLabel: string;
+  futureClickHexHint: string;
+  futureSummaryHexes: string;
+  futureSummaryDevices: string;
+  futureSummaryPeak: string;
+  futureRoadmapTitle: string;
+  futureRoadmapSubtitle: string;
+  futurePhase1Title: string;
+  futurePhase1Tag: string;
+  futurePhase1Desc: string;
+  futurePhase2Title: string;
+  futurePhase2Tag: string;
+  futurePhase2Desc: string;
+  futurePhase3Title: string;
+  futurePhase3Tag: string;
+  futurePhase3Desc: string;
 }
 
 const EN_STRINGS: UIStrings = {
@@ -226,6 +267,53 @@ const EN_STRINGS: UIStrings = {
   boardRestroomsTitle: "Restrooms",
   boardFirstAidTitle: "First-Aid Booth",
   boardFirstAidSub: "108 Point",
+  futureUpdatesBtn: "Future Updates",
+  futureWipBadge: "WIP",
+  futureBackToDashboard: "Back to Dashboard",
+  futurePhasePill: "PHASE 2 PREVIEW • STILL IN PLANNING",
+  futureIntroTitle:
+    "Future Update: City-Wide Mobile Tower Density & Hexagonal Zones",
+  futureIntroDesc:
+    "While Phase 1 (current live demo) handles tight choke points via CCTV/webcam feeds, this preview explores scaling VayuScan across all of Mysuru using anonymized telecom tower density — with zero new street hardware.",
+  futureControlsLabel: "Phase 2 Simulation",
+  futureBtnChamarajaSurge: "Simulate Mobile Surge (Chamaraja Hex)",
+  futureBtnRailwayRush: "Simulate Peak Railway Rush",
+  futureBtnReset: "Reset Normal",
+  futureTelecomBadge: "SIMULATED TELECOM API (Demo Data)",
+  futureMapTitle: "Mysuru Hexagonal Telecom Density Grid (5-km Corridor)",
+  futureMapSubtitle:
+    "Click any hexagon to inspect anonymized mobile-tower sector density along the Jamboo Savari spine",
+  futureLegendSafe: "Safe (<3 p/m²)",
+  futureLegendCaution: "Caution (3–5 p/m²)",
+  futureLegendCritical: "Critical (>5 p/m²)",
+  futureLegendTower: "Cell Tower Sector",
+  futureHexIdLabel: "Hex Zone ID",
+  futureAreaNameLabel: "Area Name",
+  futureDevicesLabel: "Simulated Active Devices",
+  futureDevicesUnit: "devices",
+  futureStatusLabel: "Status",
+  futurePrimarySourceLabel: "Primary Source",
+  futurePrimarySourceValue: "Anonymized Cell Tower Sector",
+  futureSectorLabel: "Tower Sector",
+  futureClickHexHint: "Click any hexagon on the map to inspect zone telemetry",
+  futureSummaryHexes: "Active Hex Zones",
+  futureSummaryDevices: "Simulated Corridor Devices",
+  futureSummaryPeak: "Peak Hex Density",
+  futureRoadmapTitle: "VayuScan 3-Phase Scaling Roadmap",
+  futureRoadmapSubtitle:
+    "From zero-cost street choke-point cameras to city-wide anonymized telecom grids",
+  futurePhase1Title: "Phase 1 (Built Now — Live Demo)",
+  futurePhase1Tag: "LIVE NOW",
+  futurePhase1Desc:
+    "Choke-point CCTV/webcam density, Mysuru command map, 108 Green-Corridor routing, bilingual /board LED display.",
+  futurePhase2Title: "Phase 2 (Planning — This Preview)",
+  futurePhase2Tag: "IN PLANNING",
+  futurePhase2Desc:
+    "Anonymized mobile-tower sector density mapped to hexagonal zones for zero-hardware city-wide scaling.",
+  futurePhase3Title: "Phase 3 (Future — Year 2)",
+  futurePhase3Tag: "YEAR 2",
+  futurePhase3Desc:
+    "Optional drone-feed integration at extreme crowd bottlenecks.",
 };
 
 const KN_STRINGS: UIStrings = {
@@ -334,6 +422,53 @@ const KN_STRINGS: UIStrings = {
   boardRestroomsTitle: "ಶೌಚಾಲಯಗಳು",
   boardFirstAidTitle: "ಪ್ರಥಮ ಚಿಕಿತ್ಸಾ ಕೇಂದ್ರ",
   boardFirstAidSub: "108 ಕೇಂದ್ರ",
+  futureUpdatesBtn: "ಭವಿಷ್ಯದ ನವೀಕರಣಗಳು",
+  futureWipBadge: "WIP",
+  futureBackToDashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ",
+  futurePhasePill: "ಹಂತ 2 ಮುನ್ನೋಟ • ಯೋಜನಾ ಹಂತದಲ್ಲಿದೆ",
+  futureIntroTitle:
+    "ಭವಿಷ್ಯದ ನವೀಕರಣ: ನಗರವ್ಯಾಪಿ ಮೊಬೈಲ್ ಟವರ್ ಸಾಂದ್ರತೆ ಮತ್ತು ಷಡ್ಭುಜ ವಲಯಗಳು",
+  futureIntroDesc:
+    "ಹಂತ 1 (ಪ್ರಸ್ತುತ ನೇರ ಪ್ರದರ್ಶನ) ಸಿಸಿಟಿವಿ/ವೆಬ್‌ಕ್ಯಾಮ್ ದೃಶ್ಯಗಳ ಮೂಲಕ ಪ್ರಮುಖ ದಟ್ಟಣೆ ಸ್ಥಳಗಳನ್ನು ನಿರ್ವಹಿಸಿದರೆ, ಈ ಮುನ್ನೋಟವು ಯಾವುದೇ ಹೊಸ ರಸ್ತೆ ಹಾರ್ಡ್‌ವೇರ್ ಇಲ್ಲದೆ ಅನಾಮಧೇಯ ಟೆಲಿಕಾಂ ಟವರ್ ಸಾಂದ್ರತೆಯ ಮೂಲಕ ಸಂಪೂರ್ಣ ಮೈಸೂರಿಗೆ ವಾಯುಸ್ಕ್ಯಾನ್ ವಿಸ್ತರಿಸುವುದನ್ನು ತೋರಿಸುತ್ತದೆ.",
+  futureControlsLabel: "ಹಂತ 2 ಪರೀಕ್ಷೆ",
+  futureBtnChamarajaSurge: "ಮೊಬೈಲ್ ದಟ್ಟಣೆ ಪರೀಕ್ಷೆ (ಚಾಮರಾಜ ವೃತ್ತ)",
+  futureBtnRailwayRush: "ರೈಲ್ವೆ ನಿಲ್ದಾಣ ಗರಿಷ್ಠ ದಟ್ಟಣೆ ಪರೀಕ್ಷೆ",
+  futureBtnReset: "ಸಾಮಾನ್ಯ ಸ್ಥಿತಿಗೆ ಮರುಹೊಂದಿಸಿ",
+  futureTelecomBadge: "ಸಿಮ್ಯುಲೇಟೆಡ್ ಟೆಲಿಕಾಂ API (ಪ್ರಾಯೋಗಿಕ ದತ್ತಾಂಶ)",
+  futureMapTitle: "ಮೈಸೂರು ಷಡ್ಭುಜ ಟೆಲಿಕಾಂ ಸಾಂದ್ರತೆ ನಕ್ಷೆ (5 ಕಿ.ಮೀ. ಮಾರ್ಗ)",
+  futureMapSubtitle:
+    "ಜಂಬೂ ಸವಾರಿ ಮಾರ್ಗದ ಅನಾಮಧೇಯ ಮೊಬೈಲ್ ಟವರ್ ವಲಯದ ಸಾಂದ್ರತೆ ನೋಡಲು ಯಾವುದೇ ಷಡ್ಭುಜವನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ",
+  futureLegendSafe: "ಸುರಕ್ಷಿತ (<3 p/m²)",
+  futureLegendCaution: "ಎಚ್ಚರಿಕೆ (3–5 p/m²)",
+  futureLegendCritical: "ತೀವ್ರ (>5 p/m²)",
+  futureLegendTower: "ಸೆಲ್ ಟವರ್ ವಲಯ",
+  futureHexIdLabel: "ಷಡ್ಭುಜ ವಲಯ ID",
+  futureAreaNameLabel: "ಪ್ರದೇಶದ ಹೆಸರು",
+  futureDevicesLabel: "ಸಿಮ್ಯುಲೇಟೆಡ್ ಸಕ್ರಿಯ ಸಾಧನಗಳು",
+  futureDevicesUnit: "ಸಾಧನಗಳು",
+  futureStatusLabel: "ಸ್ಥಿತಿ",
+  futurePrimarySourceLabel: "ಮುಖ್ಯ ಮೂಲ",
+  futurePrimarySourceValue: "ಅನಾಮಧೇಯ ಸೆಲ್ ಟವರ್ ವಲಯ",
+  futureSectorLabel: "ಟವರ್ ವಲಯ",
+  futureClickHexHint: "ವಲಯದ ವಿವರ ನೋಡಲು ನಕ್ಷೆಯಲ್ಲಿನ ಯಾವುದೇ ಷಡ್ಭುಜವನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ",
+  futureSummaryHexes: "ಸಕ್ರಿಯ ಷಡ್ಭುಜ ವಲಯಗಳು",
+  futureSummaryDevices: "ಮಾರ್ಗದ ಅಂದಾಜು ಸಾಧನಗಳು",
+  futureSummaryPeak: "ಗರಿಷ್ಠ ಷಡ್ಭುಜ ಸಾಂದ್ರತೆ",
+  futureRoadmapTitle: "ವಾಯುಸ್ಕ್ಯಾನ್ 3-ಹಂತದ ವಿಸ್ತರಣಾ ಯೋಜನೆ",
+  futureRoadmapSubtitle:
+    "ಪ್ರಮುಖ ಸ್ಥಳಗಳ ಕ್ಯಾಮೆರಾಗಳಿಂದ ನಗರವ್ಯಾಪಿ ಅನಾಮಧೇಯ ಟೆಲಿಕಾಂ ಷಡ್ಭುಜ ಜಾಲದವರೆಗೆ",
+  futurePhase1Title: "ಹಂತ 1 (ಈಗ ಸಿದ್ಧ — ನೇರ ಪ್ರದರ್ಶನ)",
+  futurePhase1Tag: "ಈಗ ಸಕ್ರಿಯ",
+  futurePhase1Desc:
+    "ಪ್ರಮುಖ ಸ್ಥಳಗಳ ಸಿಸಿಟಿವಿ/ವೆಬ್‌ಕ್ಯಾಮ್ ಸಾಂದ್ರತೆ, ಮೈಸೂರು ನಕ್ಷೆ, 108 ಹಸಿರು ಮಾರ್ಗ ಮತ್ತು ದ್ವಿಭಾಷಾ /board ಎಲ್‌ಇಡಿ ಫಲಕ.",
+  futurePhase2Title: "ಹಂತ 2 (ಯೋಜನೆಯಲ್ಲಿ — ಈ ಮುನ್ನೋಟ)",
+  futurePhase2Tag: "ಯೋಜನೆಯಲ್ಲಿ",
+  futurePhase2Desc:
+    "ಹೊಸ ರಸ್ತೆ ಹಾರ್ಡ್‌ವೇರ್ ಇಲ್ಲದೆ ನಗರವ್ಯಾಪಿ ವಿಸ್ತರಣೆಗಾಗಿ ಅನಾಮಧೇಯ ಮೊಬೈಲ್ ಟವರ್ ಸಾಂದ್ರತೆಯನ್ನು ಷಡ್ಭುಜ ವಲಯಗಳಿಗೆ ಜೋಡಿಸುವುದು.",
+  futurePhase3Title: "ಹಂತ 3 (ಭವಿಷ್ಯ — ವರ್ಷ 2)",
+  futurePhase3Tag: "ವರ್ಷ 2",
+  futurePhase3Desc:
+    "ತೀವ್ರ ಜನದಟ್ಟಣೆಯ ಸ್ಥಳಗಳಲ್ಲಿ ಐಚ್ಛಿಕ ಡ್ರೋನ್ ದೃಶ್ಯ ಸಂಯೋಜನೆ.",
 };
 
 export function getUIStrings(mode: LanguageMode): UIStrings {

@@ -92,3 +92,70 @@ body {
   background: transparent;
   border: none;
 }
+
+/* =========================================================================
+   Dark Mode: Royal Mysuru Dasara Espresso (Zero Blue/Cyan/Indigo)
+   ========================================================================= */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: #140E0B;
+  color: #FAF8F5;
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] .custom-scrollbar::-webkit-scrollbar-track {
+  background: #1F1713;
+}
+
+html[data-theme="dark"] .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #3E2E24;
+}
+
+html[data-theme="dark"] .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #5C4638;
+}
+
+/* Dark warm filter applied strictly to OSM base tiles; markers/hexes/popups stay uninverted */
+html[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(92%) hue-rotate(180deg) sepia(18%) brightness(90%) contrast(92%);
+}
+
+html[data-theme="dark"] .leaflet-container {
+  background: #140E0B;
+}
+
+html[data-theme="dark"] .leaflet-popup-content-wrapper {
+  background: #1F1713;
+  color: #FAF8F5;
+  border: 1.5px solid #3E2E24;
+  box-shadow: 0 12px 28px -5px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="dark"] .leaflet-popup-tip {
+  background: #1F1713;
+  border: 1px solid #3E2E24;
+}
+
+html[data-theme="dark"] .leaflet-popup-close-button {
+  color: #C8BEB3 !important;
+}
+
+html[data-theme="dark"] .leaflet-control-attribution {
+  background: rgba(31, 23, 19, 0.92) !important;
+  color: #C8BEB3 !important;
+}
+
+html[data-theme="dark"] .leaflet-control-attribution a {
+  color: #F59E0B !important;
+}
+
+html[data-theme="dark"] .leaflet-control-zoom a {
+  background-color: #1F1713 !important;
+  color: #FAF8F5 !important;
+  border-color: #3E2E24 !important;
+}
+
+html[data-theme="dark"] .leaflet-control-zoom a:hover {
+  background-color: #2A1F19 !important;
+  color: #F59E0B !important;
+}

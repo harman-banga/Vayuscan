@@ -31,18 +31,18 @@ export function ZoneStatusCards({ state, onCycleZone }: ZoneStatusCardsProps) {
   const isKn = mode === "kn";
 
   return (
-    <section className="rounded-2xl border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5]/95 p-6 shadow-sm backdrop-blur-sm">
+    <section className="rounded-2xl border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5]/95 p-6 shadow-sm backdrop-blur-sm dark:border-[#3E2E24] dark:bg-[#1F1713]/95">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <Users className="h-5 w-5 text-[#7C2D12]" />
+          <Users className="h-5 w-5 text-[#7C2D12] dark:text-[#F59E0B]" />
           <div className={isKn ? "leading-relaxed" : ""}>
-            <h2 className="font-serif text-lg font-bold tracking-tight text-[#1C1917]">
+            <h2 className="font-serif text-lg font-bold tracking-tight text-[#1C1917] dark:text-[#FAF8F5]">
               {t.zonesTitle}
             </h2>
-            <p className="text-xs text-[#57534E]">{t.zonesSubtitle}</p>
+            <p className="text-xs text-[#57534E] dark:text-[#C8BEB3]">{t.zonesSubtitle}</p>
           </div>
         </div>
-        <span className="rounded-md border-[1.5px] border-[#C9BFB2] bg-[#E6DDD0] px-3 py-1 text-xs font-semibold text-[#1C1917]">
+        <span className="rounded-md border-[1.5px] border-[#C9BFB2] bg-[#E6DDD0] px-3 py-1 text-xs font-semibold text-[#1C1917] dark:border-[#3E2E24] dark:bg-[#2A1F19] dark:text-[#FAF8F5]">
           {t.zonesHint}
         </span>
       </div>
@@ -53,24 +53,24 @@ export function ZoneStatusCards({ state, onCycleZone }: ZoneStatusCardsProps) {
 
           const cardFrame =
             zone.status === "critical"
-              ? "border-[1.5px] border-[#B91C1C] bg-[#B91C1C]/[0.05] hover:bg-[#B91C1C]/[0.08]"
+              ? "border-[1.5px] border-[#B91C1C] bg-[#B91C1C]/[0.05] hover:bg-[#B91C1C]/[0.08] dark:bg-[#B91C1C]/15 dark:hover:bg-[#B91C1C]/20"
               : zone.status === "caution"
-              ? "border-[1.5px] border-[#B45309] bg-[#B45309]/[0.05] hover:bg-[#B45309]/[0.08]"
-              : "border-[1.5px] border-[#C9BFB2] bg-[#F3EFEA]/80 hover:border-[#15803D]";
+              ? "border-[1.5px] border-[#B45309] bg-[#B45309]/[0.05] hover:bg-[#B45309]/[0.08] dark:border-[#D97706] dark:bg-[#D97706]/15 dark:hover:bg-[#D97706]/20"
+              : "border-[1.5px] border-[#C9BFB2] bg-[#F3EFEA]/80 hover:border-[#15803D] dark:border-[#3E2E24] dark:bg-[#140E0B]/80 dark:hover:border-[#65A30D]";
 
           const pillClass =
             zone.status === "critical"
               ? "bg-[#B91C1C] text-[#FAF8F5]"
               : zone.status === "caution"
-              ? "bg-[#B45309] text-[#FAF8F5]"
-              : "bg-[#15803D] text-[#FAF8F5]";
+              ? "bg-[#B45309] text-[#FAF8F5] dark:bg-[#D97706]"
+              : "bg-[#15803D] text-[#FAF8F5] dark:bg-[#65A30D] dark:text-[#140E0B]";
 
           const densityColor =
             zone.status === "critical"
-              ? "text-[#B91C1C]"
+              ? "text-[#B91C1C] dark:text-[#EF4444]"
               : zone.status === "caution"
-              ? "text-[#B45309]"
-              : "text-[#15803D]";
+              ? "text-[#B45309] dark:text-[#F59E0B]"
+              : "text-[#15803D] dark:text-[#65A30D]";
 
           const TrendIcon =
             zone.trend === "rising"
@@ -81,10 +81,10 @@ export function ZoneStatusCards({ state, onCycleZone }: ZoneStatusCardsProps) {
 
           const trendColor =
             zone.trend === "rising"
-              ? "text-[#B91C1C]"
+              ? "text-[#B91C1C] dark:text-[#EF4444]"
               : zone.trend === "falling"
-              ? "text-[#15803D]"
-              : "text-[#57534E]";
+              ? "text-[#15803D] dark:text-[#65A30D]"
+              : "text-[#57534E] dark:text-[#C8BEB3]";
 
           return (
             <button
@@ -95,11 +95,11 @@ export function ZoneStatusCards({ state, onCycleZone }: ZoneStatusCardsProps) {
             >
               <div className="flex items-start justify-between gap-3">
                 <div className={isKn ? "leading-relaxed" : ""}>
-                  <h3 className="text-base font-bold text-[#1C1917]">
+                  <h3 className="text-base font-bold text-[#1C1917] dark:text-[#FAF8F5]">
                     {isDefault ? (
                       <>
                         {zone.name}{" "}
-                        <span className="text-sm font-medium text-[#57534E]">
+                        <span className="text-sm font-medium text-[#57534E] dark:text-[#C8BEB3]">
                           ({zone.nameKn})
                         </span>
                       </>
@@ -109,7 +109,7 @@ export function ZoneStatusCards({ state, onCycleZone }: ZoneStatusCardsProps) {
                       zone.name
                     )}
                   </h3>
-                  <div className="mt-0.5 font-mono text-xs text-[#57534E]">
+                  <div className="mt-0.5 font-mono text-xs text-[#57534E] dark:text-[#C8BEB3]">
                     KM {zone.kmMark.toFixed(1)} · {zone.lat.toFixed(4)},{" "}
                     {zone.lng.toFixed(4)}
                     {zone.id === "mysuru-railway-station"
@@ -128,14 +128,14 @@ export function ZoneStatusCards({ state, onCycleZone }: ZoneStatusCardsProps) {
                 </span>
               </div>
 
-              <div className="my-4 flex items-baseline justify-between border-y border-[#C9BFB2] py-3">
+              <div className="my-4 flex items-baseline justify-between border-y border-[#C9BFB2] py-3 dark:border-[#3E2E24]">
                 <div className="flex items-baseline gap-1.5">
                   <span
                     className={`font-mono text-3xl font-bold tabular-nums ${densityColor}`}
                   >
                     {zone.density.toFixed(1)}
                   </span>
-                  <span className="text-xs font-medium text-[#57534E]">
+                  <span className="text-xs font-medium text-[#57534E] dark:text-[#C8BEB3]">
                     {t.personsPerM2}
                   </span>
                 </div>
@@ -148,25 +148,25 @@ export function ZoneStatusCards({ state, onCycleZone }: ZoneStatusCardsProps) {
               </div>
 
               <div className={`space-y-2 text-xs ${isKn ? "leading-relaxed" : ""}`}>
-                <p className="font-medium text-[#1C1917]">
+                <p className="font-medium text-[#1C1917] dark:text-[#FAF8F5]">
                   {getZoneActionText(zone, mode)}
                 </p>
-                <p className="inline-flex items-center gap-1.5 text-[#57534E]">
-                  <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[#B45309]" />
+                <p className="inline-flex items-center gap-1.5 text-[#57534E] dark:text-[#C8BEB3]">
+                  <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[#B45309] dark:text-[#F59E0B]" />
                   <span>{getHeritageAlertText(zone, mode)}</span>
                 </p>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#C9BFB2] pt-3 font-mono text-[11px] text-[#57534E]">
-                <span className="inline-flex items-center gap-1 rounded-md border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] px-2 py-1">
-                  <Droplets className="h-3 w-3 text-[#15803D]" />
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#C9BFB2] pt-3 font-mono text-[11px] text-[#57534E] dark:border-[#3E2E24] dark:text-[#C8BEB3]">
+                <span className="inline-flex items-center gap-1 rounded-md border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] px-2 py-1 dark:border-[#3E2E24] dark:bg-[#1F1713]">
+                  <Droplets className="h-3 w-3 text-[#15803D] dark:text-[#65A30D]" />
                   {t.waterLabel} {zone.amenities.waterMeters}m
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-md border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] px-2 py-1">
+                <span className="inline-flex items-center gap-1 rounded-md border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] px-2 py-1 dark:border-[#3E2E24] dark:bg-[#1F1713]">
                   {t.wcLabel} {zone.amenities.restroomMeters}m
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-md border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] px-2 py-1">
-                  <Cross className="h-3 w-3 text-[#B91C1C]" />
+                <span className="inline-flex items-center gap-1 rounded-md border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] px-2 py-1 dark:border-[#3E2E24] dark:bg-[#1F1713]">
+                  <Cross className="h-3 w-3 text-[#B91C1C] dark:text-[#EF4444]" />
                   {t.firstAidLabel} {zone.amenities.firstAidMeters}m
                 </span>
               </div>

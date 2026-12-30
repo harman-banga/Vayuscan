@@ -13,6 +13,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { useTheme } from "@/components/ThemeProvider";
 import { ROUTE_ORDER } from "@/lib/corridor-data";
 import {
   getHeritageAlertText,
@@ -41,10 +42,10 @@ const BYPASS_ROUTE_COORDS: [number, number][] = [
   [12.3270, 76.6538], // Bannimantap Grounds Terminus
 ];
 
-function statusHex(status: ZoneStatus): string {
-  if (status === "critical") return "#B91C1C";
-  if (status === "caution") return "#B45309";
-  return "#15803D";
+function statusHex(status: ZoneStatus, isDark = false): string {
+  if (status === "critical") return isDark ? "#DC2626" : "#B91C1C";
+  if (status === "caution") return isDark ? "#D97706" : "#B45309";
+  return isDark ? "#65A30D" : "#15803D";
 }
 
 function interpolatePath(
@@ -73,6 +74,7 @@ export default function CorridorMap({
   const [inspectedZoneId, setInspectedZoneId] =
     useState<ZoneId>("chamaraja-circle");
   const { mode, t } = useLanguage();
+  const { isDark } = useTheme();
   const isKn = mode === "kn";
 
   const inspectedZone = state.zones[inspectedZoneId];
@@ -126,7 +128,7 @@ export default function CorridorMap({
 
     // 1. Subtle parallel bypass street reference line
     L.polyline(BYPASS_ROUTE_COORDS, {
-      color: "#78716C",
+      color: isDark ? "#C8BEB3" : "#78716C",
       weight: 3,
       opacity: 0.5,
       dashArray: "6, 6",
@@ -149,12 +151,16 @@ export default function CorridorMap({
           [to.lat, to.lng],
         ],
         {
-          color: statusHex(worst),
+          color: statusHex(worst, isDark),
           weight: worst === "critical" ? 7 : 5,
           opacity: 0.9,
         }
       ).addTo(layerGroup);
     }
+
+    const popupPrimary = isDark ? "#FAF8F5" : "#1C1917";
+    const popupSecondary = isDark ? "#C8BEB3" : "#57534E";
+    const popupAccent = isDark ? "#F59E0B" : "#7C2D12";
 
     // 3. Emergency Green Corridor animated bypass route
     if (state.ambulance.active) {
@@ -173,8 +179,8 @@ export default function CorridorMap({
       }).addTo(layerGroup);
 
       bypassLine.bindPopup(
-        `<div style="font-size:12px;line-height:1.5;color:#1C1917;">
-          <strong style="color:#047857;">${
+        `<div style="font-size:12px;line-height:1.5;color:${popupPrimary};">
+          <strong style="color:#10B981;">${
             isKn
               ? "108 ತುರ್ತು ಹಸಿರು ಮಾರ್ಗ ಸಕ್ರಿಯ"
               : "108 Emergency Green Corridor Active"
@@ -184,7 +190,7 @@ export default function CorridorMap({
               ? "ಪರ್ಯಾಯ ಮಾರ್ಗ: ಆಲ್ಬರ್ಟ್ ವಿಕ್ಟರ್ ರಸ್ತೆ → ಧನ್ವಂತರಿ ರಸ್ತೆ → ಇರ್ವಿನ್ ರಸ್ತೆ"
               : "Bypass: Albert Victor Rd → Dhanvantri Rd → Irwin Rd"
           }<br/>
-          <span style="font-family:monospace;font-weight:700;color:#047857;">${
+          <span style="font-family:monospace;font-weight:700;color:#10B981;">${
             state.ambulance.timeSavedPct
           }% ${t.fasterTransit} (${state.ambulance.etaBypassMin}m vs ${
           state.ambulance.etaMainMin
@@ -206,8 +212,8 @@ export default function CorridorMap({
 
       ambMarker
         .bindPopup(
-          `<div style="font-size:12px;line-height:1.5;color:#1C1917;">
-            <strong style="color:#047857;">${state.ambulance.unitId} — ${
+          `<div style="font-size:12px;line-height:1.5;color:${popupPrimary};">
+            <strong style="color:#10B981;">${state.ambulance.unitId} — ${
             isKn
               ? "ಉಷ್ಣಾಘಾತ ತುರ್ತು ರೋಗಿ"
               : state.ambulance.caseDescription
@@ -217,7 +223,7 @@ export default function CorridorMap({
                 ? "ಮಾರ್ಗ: ಆಲ್ಬರ್ಟ್ ವಿಕ್ಟರ್ ರಸ್ತೆ → ಧನ್ವಂತರಿ ರಸ್ತೆ ಹಸಿರು ಮಾರ್ಗ"
                 : `Route: ${state.ambulance.bypassRoute}`
             }<br/>
-            <strong style="color:#047857;">${state.ambulance.timeSavedPct}% ${
+            <strong style="color:#10B981;">${state.ambulance.timeSavedPct}% ${
             t.fasterTransit
           }</strong>
           </div>`
@@ -231,34 +237,34 @@ export default function CorridorMap({
     ROUTE_ORDER.forEach((zoneId, idx) => {
       const zone = state.zones[zoneId];
       const zoneDisplay = getZoneName(zone, mode);
-      const color = statusHex(zone.status);
+      const color = statusHex(zone.status, isDark);
       const isSelected = inspectedZoneId === zoneId;
 
       if (zone.status === "critical") {
         L.circleMarker([zone.lat, zone.lng], {
           radius: 17,
-          color: "#B91C1C",
+          color: color,
           weight: 2,
           opacity: 0.45,
-          fillColor: "#B91C1C",
+          fillColor: color,
           fillOpacity: 0.16,
         }).addTo(layerGroup);
       }
 
       const circle = L.circleMarker([zone.lat, zone.lng], {
         radius: isSelected ? 10 : 8,
-        color: isSelected ? "#7C2D12" : "#FAF8F5",
+        color: isSelected ? popupAccent : isDark ? "#1F1713" : "#FAF8F5",
         weight: isSelected ? 3 : 2.5,
         fillColor: color,
         fillOpacity: 1,
       }).addTo(layerGroup);
 
       circle.bindPopup(
-        `<div style="min-width:190px;font-size:12px;line-height:1.5;color:#1C1917;">
-          <div style="font-weight:700;color:#7C2D12;">${zoneDisplay} (${zone.kmMark.toFixed(
+        `<div style="min-width:190px;font-size:12px;line-height:1.5;color:${popupPrimary};">
+          <div style="font-weight:700;color:${popupAccent};">${zoneDisplay} (${zone.kmMark.toFixed(
           1
         )} km)</div>
-          <div style="font-family:monospace;font-size:11px;color:#57534E;">${zone.lat.toFixed(
+          <div style="font-family:monospace;font-size:11px;color:${popupSecondary};">${zone.lat.toFixed(
             4
           )}° N, ${zone.lng.toFixed(4)}° E</div>
           <div style="margin-top:4px;">${
@@ -266,7 +272,7 @@ export default function CorridorMap({
           }: <strong style="font-family:monospace;color:${color};">${zone.density.toFixed(
           1
         )} p/m²</strong> (${getZoneStatusLabel(zone.status, mode)})</div>
-          <div style="margin-top:3px;color:#57534E;">${getZoneActionText(
+          <div style="margin-top:3px;color:${popupSecondary};">${getZoneActionText(
             zone,
             mode
           )}</div>
@@ -280,7 +286,7 @@ export default function CorridorMap({
       const offsetRight = idx % 2 === 0;
       const liveCam = liveCameraZones[zoneId];
       const liveBadgeHtml = liveCam
-        ? `<span style="background:#047857;color:#FAF8F5;border-radius:3px;padding:1px 4px;font-size:9px;font-weight:700;text-transform:uppercase;">${
+        ? `<span style="background:${isDark ? "#65A30D" : "#047857"};color:${isDark ? "#140E0B" : "#FAF8F5"};border-radius:3px;padding:1px 4px;font-size:9px;font-weight:700;text-transform:uppercase;">${
             liveCam.feedKind === "drone"
               ? isKn
                 ? "ಡ್ರೋನ್"
@@ -292,9 +298,17 @@ export default function CorridorMap({
         : "";
       const labelIcon = L.divIcon({
         className: "vayuscan-div-icon",
-        html: `<div style="display:inline-flex;align-items:center;gap:5px;background:#FAF8F5;border:1.5px solid ${
-          isSelected ? "#7C2D12" : "#C9BFB2"
-        };border-radius:6px;padding:2px 6px;font-size:10.5px;font-weight:600;color:#1C1917;box-shadow:0 2px 6px rgba(28,25,23,0.12);white-space:nowrap;">
+        html: `<div style="display:inline-flex;align-items:center;gap:5px;background:${
+          isDark ? "#1F1713" : "#FAF8F5"
+        };border:1.5px solid ${
+          isSelected
+            ? isDark
+              ? "#F59E0B"
+              : "#7C2D12"
+            : isDark
+            ? "#3E2E24"
+            : "#C9BFB2"
+        };border-radius:6px;padding:2px 6px;font-size:10.5px;font-weight:600;color:${popupPrimary};box-shadow:0 2px 6px rgba(28,25,23,0.22);white-space:nowrap;">
           ${liveBadgeHtml}
           <span>${zoneDisplay}</span>
           <span style="font-family:monospace;font-weight:700;color:${color};">${zone.density.toFixed(
@@ -315,7 +329,7 @@ export default function CorridorMap({
         circle.openPopup();
       });
     });
-  }, [state, inspectedZoneId, liveCameraZones, mode, isKn, t]);
+  }, [state, inspectedZoneId, liveCameraZones, mode, isKn, isDark, t]);
 
   // Animate 108 Ambulance marker along the Green Corridor bypass
   useEffect(() => {
@@ -352,43 +366,43 @@ export default function CorridorMap({
   };
 
   return (
-    <section className="flex h-full flex-col rounded-2xl border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5]/95 p-5 shadow-sm backdrop-blur-sm">
+    <section className="flex h-full flex-col rounded-2xl border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5]/95 p-5 shadow-sm backdrop-blur-sm dark:border-[#3E2E24] dark:bg-[#1F1713]/95">
       {/* Header & Route Controls */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <Compass className="h-5 w-5 text-[#7C2D12]" />
+          <Compass className="h-5 w-5 text-[#7C2D12] dark:text-[#F59E0B]" />
           <div className={isKn ? "leading-relaxed" : ""}>
-            <h2 className="font-serif text-lg font-bold tracking-tight text-[#1C1917]">
+            <h2 className="font-serif text-lg font-bold tracking-tight text-[#1C1917] dark:text-[#FAF8F5]">
               {t.mapTitle}
             </h2>
-            <p className="font-mono text-xs text-[#57534E]">
+            <p className="font-mono text-xs text-[#57534E] dark:text-[#C8BEB3]">
               {t.mapSubtitle}
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#57534E]">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#57534E] dark:text-[#C8BEB3]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#15803D]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#15803D] dark:bg-[#65A30D]" />
             {t.legendSafe}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#B45309]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#B45309] dark:bg-[#D97706]" />
             {t.legendCaution}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#B91C1C]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#B91C1C] dark:bg-[#DC2626]" />
             {t.legendSurge}
           </span>
-          <span className="inline-flex items-center gap-1.5 font-semibold text-[#047857]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#047857]" />
+          <span className="inline-flex items-center gap-1.5 font-semibold text-[#047857] dark:text-[#65A30D]">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#047857] dark:bg-[#65A30D]" />
             {t.legendBypass}
           </span>
 
           <button
             type="button"
             onClick={recenterMysuru}
-            className="rounded-lg bg-[#E6DDD0] border-[1.5px] border-[#C9BFB2] px-3 py-1.5 text-xs font-bold text-[#1C1917] transition hover:bg-[#DBD0C0]"
+            className="rounded-lg border-[1.5px] border-[#C9BFB2] bg-[#E6DDD0] px-3 py-1.5 text-xs font-bold text-[#1C1917] transition hover:bg-[#DBD0C0] dark:border-[#3E2E24] dark:bg-[#2A1F19] dark:text-[#FAF8F5] dark:hover:bg-[#33261E]"
           >
             {t.btnFitRoute}
           </button>
@@ -408,9 +422,9 @@ export default function CorridorMap({
 
       {/* Emergency Green Corridor Active Callout */}
       {state.ambulance.active && (
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border-[1.5px] border-[#047857] bg-[#047857]/12 px-4 py-2.5 text-sm">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border-[1.5px] border-[#047857] bg-[#047857]/12 px-4 py-2.5 text-sm dark:border-[#65A30D] dark:bg-[#65A30D]/15">
           <div
-            className={`flex items-center gap-2.5 font-bold text-[#047857] ${
+            className={`flex items-center gap-2.5 font-bold text-[#047857] dark:text-[#65A30D] ${
               isKn ? "leading-relaxed" : ""
             }`}
           >
@@ -422,7 +436,7 @@ export default function CorridorMap({
                 : state.ambulance.bypassRoute}
             </span>
           </div>
-          <span className="rounded-md bg-[#047857] px-3 py-1 font-mono text-xs font-bold text-[#FAF8F5]">
+          <span className="rounded-md bg-[#047857] px-3 py-1 font-mono text-xs font-bold text-[#FAF8F5] dark:bg-[#65A30D] dark:text-[#140E0B]">
             {state.ambulance.timeSavedPct}% {t.fasterTransit} (
             {state.ambulance.etaBypassMin}m vs {state.ambulance.etaMainMin}m)
           </span>
@@ -430,27 +444,27 @@ export default function CorridorMap({
       )}
 
       {/* Real Leaflet OpenStreetMap Container */}
-      <div className="relative flex-1 min-h-[430px] overflow-hidden rounded-xl border-[1.5px] border-[#C9BFB2]">
+      <div className="relative flex-1 min-h-[430px] overflow-hidden rounded-xl border-[1.5px] border-[#C9BFB2] dark:border-[#3E2E24]">
         <div ref={mapContainerRef} className="h-full w-full min-h-[430px]" />
       </div>
 
       {/* Selected Zone Inspector Footer */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border-[1.5px] border-[#C9BFB2] bg-[#E6DDD0]/60 px-4 py-2.5 text-xs">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border-[1.5px] border-[#C9BFB2] bg-[#E6DDD0]/60 px-4 py-2.5 text-xs dark:border-[#3E2E24] dark:bg-[#140E0B]/80">
         <div
           className={`flex flex-wrap items-center gap-2 min-w-0 ${
             isKn ? "leading-relaxed" : ""
           }`}
         >
-          <MapPin className="h-4 w-4 shrink-0 text-[#7C2D12]" />
-          <span className="font-bold text-[#1C1917]">
+          <MapPin className="h-4 w-4 shrink-0 text-[#7C2D12] dark:text-[#F59E0B]" />
+          <span className="font-bold text-[#1C1917] dark:text-[#FAF8F5]">
             {getZoneName(inspectedZone, mode)}
           </span>
-          <span className="font-mono text-[#57534E]">
+          <span className="font-mono text-[#57534E] dark:text-[#C8BEB3]">
             ({inspectedZone.lat.toFixed(4)}, {inspectedZone.lng.toFixed(4)})
           </span>
-          <span className="text-[#C9BFB2]">·</span>
-          <span className="inline-flex items-center gap-1 text-[#57534E]">
-            <ShieldAlert className="h-3.5 w-3.5 text-[#B45309]" />
+          <span className="text-[#C9BFB2] dark:text-[#3E2E24]">·</span>
+          <span className="inline-flex items-center gap-1 text-[#57534E] dark:text-[#C8BEB3]">
+            <ShieldAlert className="h-3.5 w-3.5 text-[#B45309] dark:text-[#F59E0B]" />
             {getHeritageAlertText(inspectedZone, mode)}
           </span>
         </div>
@@ -458,7 +472,7 @@ export default function CorridorMap({
         <button
           type="button"
           onClick={() => onSelectOrCycleZone(inspectedZoneId)}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#7C2D12] px-3 py-1.5 text-xs font-bold text-[#FAF8F5] shadow-sm transition hover:bg-[#5C200C]"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[#7C2D12] px-3 py-1.5 text-xs font-bold text-[#FAF8F5] shadow-sm transition hover:bg-[#5C200C] dark:bg-[#C2410C] dark:hover:bg-[#9A3412]"
         >
           <Zap className="h-3.5 w-3.5 text-[#FDE68A]" />
           <span>

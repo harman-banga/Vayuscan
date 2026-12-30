@@ -547,8 +547,8 @@ export function CameraFeedTile({
     displayStatus === "critical"
       ? "bg-[#B91C1C] text-[#FAF8F5]"
       : displayStatus === "caution"
-      ? "bg-[#B45309] text-[#FAF8F5]"
-      : "bg-[#15803D] text-[#FAF8F5]";
+      ? "bg-[#B45309] text-[#FAF8F5] dark:bg-[#D97706]"
+      : "bg-[#15803D] text-[#FAF8F5] dark:bg-[#65A30D] dark:text-[#140E0B]";
 
   const effectiveFeedKind: FeedKind =
     effectiveMode === "remote" && remoteNode
@@ -558,13 +558,15 @@ export function CameraFeedTile({
   const camBadgeLabel = slot.label.split("·")[0]?.trim() || "Cam";
 
   return (
-    <div className="flex flex-col rounded-xl border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] p-3 shadow-sm">
+    <div className="flex flex-col rounded-xl border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] p-3 shadow-sm dark:border-[#3E2E24] dark:bg-[#140E0B]/80">
       {/* Tile Top Controls */}
       <div className="mb-2 flex flex-wrap items-center justify-between gap-1.5">
         <div className="flex items-center gap-1.5 min-w-0">
           <span
             className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FAF8F5] ${
-              effectiveFeedKind === "drone" ? "bg-[#B45309]" : "bg-[#7C2D12]"
+              effectiveFeedKind === "drone"
+                ? "bg-[#B45309] dark:bg-[#D97706]"
+                : "bg-[#7C2D12] dark:bg-[#C2410C]"
             }`}
           >
             {effectiveFeedKind === "drone" ? (
@@ -582,7 +584,7 @@ export function CameraFeedTile({
               onUpdateSlot(slot.slotId, { zoneId: e.target.value as ZoneId })
             }
             disabled={Boolean(remoteNode)}
-            className="max-w-[155px] truncate rounded-md border-[1.5px] border-[#C9BFB2] bg-[#F3EFEA] px-1.5 py-0.5 text-xs font-bold text-[#1C1917] focus:border-[#7C2D12] focus:outline-none disabled:opacity-80"
+            className="max-w-[155px] truncate rounded-md border-[1.5px] border-[#C9BFB2] bg-[#F3EFEA] px-1.5 py-0.5 text-xs font-bold text-[#1C1917] focus:border-[#7C2D12] focus:outline-none disabled:opacity-80 dark:border-[#3E2E24] dark:bg-[#2A1F19] dark:text-[#FAF8F5] dark:focus:border-[#F59E0B]"
           >
             {ROUTE_ORDER.map((zId) => (
               <option key={zId} value={zId}>
@@ -603,7 +605,7 @@ export function CameraFeedTile({
                 })
               }
               title="Toggle between fixed CCTV pole and optional Aerial Drone mode"
-              className="rounded-md border-[1.5px] border-[#C9BFB2] bg-[#E6DDD0] px-1.5 py-0.5 text-[10px] font-bold text-[#1C1917] hover:bg-[#DBD0C0]"
+              className="rounded-md border-[1.5px] border-[#C9BFB2] bg-[#E6DDD0] px-1.5 py-0.5 text-[10px] font-bold text-[#1C1917] hover:bg-[#DBD0C0] dark:border-[#3E2E24] dark:bg-[#2A1F19] dark:text-[#FAF8F5] dark:hover:bg-[#33261E]"
             >
               {slot.feedKind === "cctv" ? t.switchToDrone : t.switchToCctv}
             </button>
@@ -618,7 +620,7 @@ export function CameraFeedTile({
               })
             }
             disabled={Boolean(remoteNode)}
-            className="rounded-md border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] px-1.5 py-0.5 text-[10px] font-semibold text-[#1C1917] focus:border-[#7C2D12] focus:outline-none"
+            className="rounded-md border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] px-1.5 py-0.5 text-[10px] font-semibold text-[#1C1917] focus:border-[#7C2D12] focus:outline-none dark:border-[#3E2E24] dark:bg-[#1F1713] dark:text-[#FAF8F5] dark:focus:border-[#F59E0B]"
           >
             <option value="simulated">{t.sourceCorridorCctv}</option>
             <option value="webcam">{t.sourceLocalWebcam}</option>
@@ -629,7 +631,7 @@ export function CameraFeedTile({
 
       {/* Video / Canvas Feed Frame */}
       <div
-        className={`relative w-full overflow-hidden rounded-lg border-[1.5px] border-[#C9BFB2] bg-[#1B1512] ${
+        className={`relative w-full overflow-hidden rounded-lg border-[1.5px] border-[#C9BFB2] bg-[#1B1512] dark:border-[#3E2E24] ${
           compact ? "aspect-[16/10]" : "aspect-[16/9]"
         }`}
       >
@@ -776,31 +778,31 @@ export function CameraFeedTile({
       </div>
 
       {/* Bottom Metric Strip */}
-      <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border-[1.5px] border-[#C9BFB2] bg-[#F3EFEA] px-2.5 py-1.5 text-xs">
+      <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border-[1.5px] border-[#C9BFB2] bg-[#F3EFEA] px-2.5 py-1.5 text-xs dark:border-[#3E2E24] dark:bg-[#1F1713]">
         <div className="flex items-center gap-2.5 font-mono">
-          <span className="font-bold tabular-nums text-[#1C1917]">
+          <span className="font-bold tabular-nums text-[#1C1917] dark:text-[#FAF8F5]">
             {displayPct}%{" "}
-            <span className="font-sans text-[10px] font-medium text-[#57534E]">
+            <span className="font-sans text-[10px] font-medium text-[#57534E] dark:text-[#C8BEB3]">
               {t.occLabel}
             </span>
           </span>
-          <span className="text-[#C9BFB2]">|</span>
-          <span className="font-bold tabular-nums text-[#7C2D12]">
+          <span className="text-[#C9BFB2] dark:text-[#3E2E24]">|</span>
+          <span className="font-bold tabular-nums text-[#7C2D12] dark:text-[#F59E0B]">
             {displayPpm2.toFixed(1)}{" "}
-            <span className="font-sans text-[10px] font-medium text-[#57534E]">
+            <span className="font-sans text-[10px] font-medium text-[#57534E] dark:text-[#C8BEB3]">
               p/m²
             </span>
           </span>
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-1 text-[10.5px] font-semibold text-[#57534E]">
+        <label className="inline-flex cursor-pointer items-center gap-1 text-[10.5px] font-semibold text-[#57534E] dark:text-[#C8BEB3]">
           <input
             type="checkbox"
             checked={slot.syncToZone}
             onChange={(e) =>
               onUpdateSlot(slot.slotId, { syncToZone: e.target.checked })
             }
-            className="h-3 w-3 accent-[#7C2D12]"
+            className="h-3 w-3 accent-[#7C2D12] dark:accent-[#D97706]"
           />
           <span>{t.autoAlertLabel}</span>
         </label>

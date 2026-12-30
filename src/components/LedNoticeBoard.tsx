@@ -94,7 +94,7 @@ export function LedNoticeBoard({ embedded = false }: LedNoticeBoardProps) {
     <div
       className={
         embedded
-          ? "flex flex-col gap-3 rounded-2xl border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5]/95 p-5 shadow-sm backdrop-blur-sm"
+          ? "flex flex-col gap-3 rounded-2xl border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5]/95 p-5 shadow-sm backdrop-blur-sm dark:border-[#3E2E24] dark:bg-[#1F1713]/95"
           : "min-h-screen bg-[#120E0C] p-3 sm:p-5 flex flex-col justify-between gap-4"
       }
     >
@@ -102,7 +102,7 @@ export function LedNoticeBoard({ embedded = false }: LedNoticeBoardProps) {
       <div
         className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border-[1.5px] px-4 py-2.5 ${
           embedded
-            ? "border-[#C9BFB2] bg-[#E6DDD0]"
+            ? "border-[#C9BFB2] bg-[#E6DDD0] dark:border-[#3E2E24] dark:bg-[#140E0B]"
             : "border-[#6B5B4D] bg-[#241C17]"
         }`}
       >
@@ -119,7 +119,7 @@ export function LedNoticeBoard({ embedded = false }: LedNoticeBoardProps) {
           <LanguageSwitcher variant={embedded ? "light" : "board"} />
           <span
             className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
-              embedded ? "text-[#7C2D12]" : "text-[#FDE68A]"
+              embedded ? "text-[#7C2D12] dark:text-[#F59E0B]" : "text-[#FDE68A]"
             } ${isKn ? "leading-relaxed" : ""}`}
           >
             <Radio className="h-3.5 w-3.5 text-[#4ADE80]" />
@@ -131,7 +131,7 @@ export function LedNoticeBoard({ embedded = false }: LedNoticeBoardProps) {
         <div className="flex flex-wrap items-center gap-1.5">
           <span
             className={`inline-flex items-center gap-1 text-[11px] font-semibold mr-1 ${
-              embedded ? "text-[#57534E]" : "text-[#D6CFC4]"
+              embedded ? "text-[#57534E] dark:text-[#C8BEB3]" : "text-[#D6CFC4]"
             }`}
           >
             <SlidersHorizontal className="h-3 w-3" />
@@ -149,7 +149,7 @@ export function LedNoticeBoard({ embedded = false }: LedNoticeBoardProps) {
                   selected
                     ? "bg-[#D97706] text-[#FAF8F5] shadow-sm"
                     : embedded
-                    ? "border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] text-[#1C1917] hover:bg-[#F3EFEA]"
+                    ? "border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] text-[#1C1917] hover:bg-[#F3EFEA] dark:border-[#3E2E24] dark:bg-[#2A1F19] dark:text-[#FAF8F5] dark:hover:bg-[#33261E]"
                     : "border-[1.5px] border-[#6B5B4D] bg-[#1B1512] text-[#E7E5E4] hover:bg-[#2F251F]"
                 }`}
               >

@@ -148,37 +148,37 @@ export function MultiCameraPanel({
   };
 
   return (
-    <section className="flex h-full flex-col rounded-2xl border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5]/95 p-5 shadow-sm backdrop-blur-sm">
+    <section className="flex h-full flex-col rounded-2xl border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5]/95 p-5 shadow-sm backdrop-blur-sm dark:border-[#3E2E24] dark:bg-[#1F1713]/95">
       {/* Header */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5">
-          <Cctv className="h-5 w-5 text-[#7C2D12]" />
+          <Cctv className="h-5 w-5 text-[#7C2D12] dark:text-[#F59E0B]" />
           <div className={isKn ? "leading-relaxed" : ""}>
-            <h2 className="font-serif text-lg font-bold tracking-tight text-[#1C1917]">
+            <h2 className="font-serif text-lg font-bold tracking-tight text-[#1C1917] dark:text-[#FAF8F5]">
               {t.camPanelTitle}
             </h2>
-            <p className="text-xs text-[#57534E]">{t.camPanelSubtitle}</p>
+            <p className="text-xs text-[#57534E] dark:text-[#C8BEB3]">{t.camPanelSubtitle}</p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Room & Connected Counter */}
-          <div className="inline-flex items-center gap-2 rounded-lg border-[1.5px] border-[#C9BFB2] bg-[#E6DDD0] px-2.5 py-1.5 text-xs">
+          <div className="inline-flex items-center gap-2 rounded-lg border-[1.5px] border-[#C9BFB2] bg-[#E6DDD0] px-2.5 py-1.5 text-xs dark:border-[#3E2E24] dark:bg-[#2A1F19]">
             <span
               className={`h-2 w-2 rounded-full ${
                 hubStatus === "ready"
-                  ? "bg-[#15803D]"
+                  ? "bg-[#15803D] dark:bg-[#65A30D]"
                   : hubStatus === "error"
-                  ? "bg-[#B45309]"
-                  : "bg-[#57534E] animate-pulse"
+                  ? "bg-[#B45309] dark:bg-[#F59E0B]"
+                  : "bg-[#57534E] animate-pulse dark:bg-[#C8BEB3]"
               }`}
             />
-            <span className="font-semibold text-[#1C1917]">{t.roomLabel}</span>
-            <span className="font-mono font-bold text-[#7C2D12]">
+            <span className="font-semibold text-[#1C1917] dark:text-[#FAF8F5]">{t.roomLabel}</span>
+            <span className="font-mono font-bold text-[#7C2D12] dark:text-[#F59E0B]">
               {roomCode || "----"}
             </span>
-            <span className="text-[#C9BFB2]">|</span>
-            <span className="font-mono font-bold text-[#047857]">
+            <span className="text-[#C9BFB2] dark:text-[#3E2E24]">|</span>
+            <span className="font-mono font-bold text-[#047857] dark:text-[#65A30D]">
               {remoteList.length}{" "}
               {isKn
                 ? t.cctvsLive
@@ -189,7 +189,7 @@ export function MultiCameraPanel({
           <button
             type="button"
             onClick={() => setPairingOpen((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#7C2D12] px-3 py-1.5 text-xs font-bold text-[#FAF8F5] shadow-sm transition hover:bg-[#5C200C]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#7C2D12] px-3 py-1.5 text-xs font-bold text-[#FAF8F5] shadow-sm transition hover:bg-[#5C200C] dark:bg-[#C2410C] dark:hover:bg-[#9A3412]"
           >
             <QrCode className="h-3.5 w-3.5 text-[#FDE68A]" />
             <span>{pairingOpen ? t.hideCctvUplink : t.addCctvUplink}</span>
@@ -199,7 +199,7 @@ export function MultiCameraPanel({
             <button
               type="button"
               onClick={onAddSlot}
-              className="inline-flex items-center gap-1 rounded-lg bg-[#292524] px-3 py-1.5 text-xs font-bold text-[#FAF8F5] shadow-sm transition hover:bg-[#1C1917]"
+              className="inline-flex items-center gap-1 rounded-lg bg-[#292524] px-3 py-1.5 text-xs font-bold text-[#FAF8F5] shadow-sm transition hover:bg-[#1C1917] dark:border dark:border-[#3E2E24] dark:bg-[#2A1F19] dark:hover:bg-[#33261E]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>{t.addFeedTile}</span>
@@ -210,11 +210,11 @@ export function MultiCameraPanel({
 
       {/* CCTV / Drone Node QR Uplink Drawer */}
       {pairingOpen && (
-        <div className="mb-4 rounded-xl border-[1.5px] border-[#C9BFB2] border-l-4 border-l-[#D97706] bg-[#E6DDD0]/85 p-4 shadow-sm">
+        <div className="mb-4 rounded-xl border-[1.5px] border-[#C9BFB2] border-l-4 border-l-[#D97706] bg-[#E6DDD0]/85 p-4 shadow-sm dark:border-[#3E2E24] dark:border-l-[#F59E0B] dark:bg-[#2A1F19]/90">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex flex-col sm:flex-row items-center gap-4">
               {qrDataUrl ? (
-                <div className="shrink-0 rounded-xl border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] p-2 shadow-sm">
+                <div className="shrink-0 rounded-xl border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] p-2 shadow-sm dark:border-[#3E2E24]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={qrDataUrl}
@@ -223,39 +223,39 @@ export function MultiCameraPanel({
                   />
                 </div>
               ) : (
-                <div className="flex h-36 w-36 items-center justify-center rounded-xl border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] text-xs text-[#57534E]">
+                <div className="flex h-36 w-36 items-center justify-center rounded-xl border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] text-xs text-[#57534E] dark:border-[#3E2E24] dark:bg-[#1F1713] dark:text-[#C8BEB3]">
                   Generating QR…
                 </div>
               )}
 
               <div className={`space-y-2.5 max-w-md ${isKn ? "leading-relaxed" : ""}`}>
                 <div className="flex items-center gap-2">
-                  <Cctv className="h-4 w-4 text-[#7C2D12]" />
-                  <h3 className="font-serif text-base font-bold text-[#1C1917]">
+                  <Cctv className="h-4 w-4 text-[#7C2D12] dark:text-[#F59E0B]" />
+                  <h3 className="font-serif text-base font-bold text-[#1C1917] dark:text-[#FAF8F5]">
                     {t.qrHeading}
                   </h3>
                 </div>
-                <p className="text-xs leading-relaxed text-[#57534E]">
+                <p className="text-xs leading-relaxed text-[#57534E] dark:text-[#C8BEB3]">
                   {t.qrDescPrefix}{" "}
-                  <code className="rounded bg-[#FAF8F5] px-1 py-0.5 font-mono text-[#7C2D12]">
+                  <code className="rounded bg-[#FAF8F5] px-1 py-0.5 font-mono text-[#7C2D12] dark:bg-[#140E0B] dark:text-[#F59E0B]">
                     /camera
                   </code>{" "}
                   {t.qrDescMid}{" "}
-                  <strong className="font-mono text-[#1C1917]">
+                  <strong className="font-mono text-[#1C1917] dark:text-[#FAF8F5]">
                     {roomCode}
                   </strong>
                   {t.qrDescSuffix}{" "}
-                  <strong className="text-[#1C1917]">{camNumberForZone}</strong>
+                  <strong className="text-[#1C1917] dark:text-[#FAF8F5]">{camNumberForZone}</strong>
                 </p>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <label className="text-xs font-semibold text-[#1C1917]">
+                  <label className="text-xs font-semibold text-[#1C1917] dark:text-[#FAF8F5]">
                     {t.preAssignView}
                   </label>
                   <select
                     value={pairZoneId}
                     onChange={(e) => setPairZoneId(e.target.value as ZoneId)}
-                    className="rounded-md border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] px-2 py-1 text-xs font-bold text-[#1C1917]"
+                    className="rounded-md border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] px-2 py-1 text-xs font-bold text-[#1C1917] dark:border-[#3E2E24] dark:bg-[#140E0B] dark:text-[#FAF8F5]"
                   >
                     {ROUTE_ORDER.map((zId) => (
                       <option key={zId} value={zId}>
@@ -269,7 +269,7 @@ export function MultiCameraPanel({
                     onChange={(e) =>
                       setPairFeedKind(e.target.value as FeedKind)
                     }
-                    className="rounded-md border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] px-2 py-1 text-xs font-bold text-[#1C1917]"
+                    className="rounded-md border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] px-2 py-1 text-xs font-bold text-[#1C1917] dark:border-[#3E2E24] dark:bg-[#140E0B] dark:text-[#FAF8F5]"
                   >
                     <option value="cctv">{t.unitFixedCctv}</option>
                     <option value="drone">{t.unitAerialDrone}</option>
@@ -280,7 +280,7 @@ export function MultiCameraPanel({
                   <button
                     type="button"
                     onClick={handleCopyUrl}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#292524] px-3 py-1.5 text-xs font-bold text-[#FAF8F5] hover:bg-[#1C1917]"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#292524] px-3 py-1.5 text-xs font-bold text-[#FAF8F5] hover:bg-[#1C1917] dark:border dark:border-[#3E2E24] dark:bg-[#140E0B] dark:hover:bg-[#1F1713]"
                   >
                     {copied ? (
                       <Check className="h-3.5 w-3.5 text-[#4ADE80]" />
@@ -309,7 +309,7 @@ export function MultiCameraPanel({
                   <button
                     type="button"
                     onClick={onRefreshDevices}
-                    className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] px-2.5 py-1.5 text-xs font-semibold text-[#1C1917] hover:bg-[#F3EFEA]"
+                    className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] px-2.5 py-1.5 text-xs font-semibold text-[#1C1917] hover:bg-[#F3EFEA] dark:border-[#3E2E24] dark:bg-[#140E0B] dark:text-[#FAF8F5] dark:hover:bg-[#1F1713]"
                   >
                     <RefreshCw className="h-3 w-3" />
                     <span>
@@ -320,14 +320,14 @@ export function MultiCameraPanel({
                   <button
                     type="button"
                     onClick={onRegenerateRoom}
-                    className="rounded-lg border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] px-2.5 py-1.5 text-xs font-semibold text-[#57534E] hover:text-[#1C1917]"
+                    className="rounded-lg border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] px-2.5 py-1.5 text-xs font-semibold text-[#57534E] hover:text-[#1C1917] dark:border-[#3E2E24] dark:bg-[#140E0B] dark:text-[#C8BEB3] dark:hover:text-[#FAF8F5]"
                   >
                     {t.newRoomCode}
                   </button>
                 </div>
 
                 {hubError && (
-                  <p className="text-[11px] font-medium text-[#B45309]">
+                  <p className="text-[11px] font-medium text-[#B45309] dark:text-[#F59E0B]">
                     Note: {hubError}
                   </p>
                 )}
@@ -338,7 +338,7 @@ export function MultiCameraPanel({
               type="button"
               onClick={() => setPairingOpen(false)}
               aria-label="Close QR pairing drawer"
-              className="rounded-lg border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] p-1.5 text-[#57534E] hover:text-[#1C1917]"
+              className="rounded-lg border-[1.5px] border-[#C9BFB2] bg-[#FAF8F5] p-1.5 text-[#57534E] hover:text-[#1C1917] dark:border-[#3E2E24] dark:bg-[#140E0B] dark:text-[#C8BEB3] dark:hover:text-[#FAF8F5]"
             >
               <X className="h-4 w-4" />
             </button>

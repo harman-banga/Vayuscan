@@ -1,36 +1,7 @@
-import type { Metadata } from "next";
-import { IBM_Plex_Mono, Lora, Manrope, Noto_Sans_Kannada } from "next/font/google";
+﻿import type { Metadata } from "next";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
-
-const lora = Lora({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-lora",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-ibm-plex-mono",
-  display: "swap",
-});
-
-const notoKannada = Noto_Sans_Kannada({
-  subsets: ["kannada"],
-  weight: ["400", "600", "700"],
-  variable: "--font-noto-kannada",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "VayuScan — Mysuru Dasara Jamboo Savari Command",
@@ -44,11 +15,31 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${lora.variable} ${manrope.variable} ${ibmPlexMono.variable} ${notoKannada.variable}`}
-    >
-      <body className="min-h-screen bg-[#F3EFEA] text-[#1C1917] font-sans antialiased selection:bg-[#B45309]/20 selection:text-[#7C2D12] dark:bg-[#140E0B] dark:text-[#FAF8F5] dark:selection:bg-[#D97706]/30 dark:selection:text-[#FAF8F5]">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap"
+        />
+        <style>{`
+          :root {
+            --font-lora: "Lora", Georgia, serif;
+            --font-manrope: "Manrope", system-ui, sans-serif;
+            --font-ibm-plex-mono: "IBM Plex Mono", monospace;
+            --font-noto-kannada: "Noto Sans Kannada", sans-serif;
+          }
+        `}</style>
+      </head>
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-[#F3EFEA] text-[#1C1917] font-sans antialiased selection:bg-[#B45309]/20 selection:text-[#7C2D12]"
+      >
         <ThemeProvider>
           <LanguageProvider>{children}</LanguageProvider>
         </ThemeProvider>
